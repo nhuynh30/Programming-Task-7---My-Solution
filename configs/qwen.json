@@ -1,0 +1,9 @@
+{
+  "backend": {
+    "base_url": "http://127.0.0.1:8000/v1",
+    "wire_api": "chat",
+    "api_key_env": "LOCAL_API_KEY"
+  },
+  "port": 8135,
+  "log_dir": "./codex_probe_logs"
+}
