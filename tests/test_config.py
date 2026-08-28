@@ -103,11 +103,11 @@ def test_no_api_key_env_means_passthrough():
 
 
 def test_to_dict_round_trips():
-    cfg = ProxyConfig.from_dict(json.loads((CONFIG_DIR / "qwen.json").read_text()))
+    cfg = ProxyConfig.from_dict(json.loads((CONFIG_DIR / "qwen-vllm.json").read_text()))
     assert ProxyConfig.from_dict(cfg.to_dict()) == cfg
 
 
-@pytest.mark.parametrize("name, wire", [("openai.json", "responses"), ("qwen.json", "chat")])
+@pytest.mark.parametrize("name, wire", [("openai.json", "responses"), ("qwen-vllm.json", "chat"), ("qwen-ollama.json", "chat")])
 def test_shipped_configs_load(name, wire):
     cfg = ProxyConfig.from_json_file(CONFIG_DIR / name)
     assert cfg.backend.wire_api == wire
@@ -115,7 +115,7 @@ def test_shipped_configs_load(name, wire):
 
 def test_the_two_configs_differ_only_in_the_backend():
     a = ProxyConfig.from_json_file(CONFIG_DIR / "openai.json")
-    b = ProxyConfig.from_json_file(CONFIG_DIR / "qwen.json")
+    b = ProxyConfig.from_json_file(CONFIG_DIR / "qwen-vllm.json")
     # This is the "config-only swap" requirement, asserted.
     assert a.backend != b.backend
     assert (a.host, a.port, a.log_dir) == (b.host, b.port, b.log_dir)

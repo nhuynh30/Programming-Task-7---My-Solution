@@ -1,0 +1,41 @@
+# Fragments for ~/.codex/config.toml.
+#
+# base_url points at codex-probe, NOT at the real backend. The real backend is
+# named in the recorder's own JSON config (configs/*.json). That split is the
+# whole trick: Codex always talks to the same local URL, and which model
+# actually answers is decided somewhere Codex never looks.
+#
+# The port below assumes "port": 8135 in the recorder config. With "port": 0
+# the OS picks one, and `recorder.config_toml()` prints the block with the real
+# number in it -- use that instead of editing this by hand.
+
+
+# --- (a) recording OpenAI, behaviour unchanged -------------------------------
+# Pair with configs/openai.json
+
+model = "gpt-5"
+model_provider = "probe_openai"
+
+[model_providers.probe_openai]
+name = "probe_openai"
+base_url = "http://127.0.0.1:8135/v1"
+wire_api = "responses"          # OpenAI's own models speak the Responses API
+env_key = "OPENAI_API_KEY"
+
+
+# --- (b) swapped to a local Qwen coder model ---------------------------------
+# Pair with configs/qwen-ollama.json or configs/qwen-vllm.json.
+# Uncomment this block and comment out (a). Note that nothing in codex_probe/
+# changes between the two runs -- only these two files.
+
+# model = "qwen2.5-coder"
+# model_provider = "probe_qwen"
+#
+# [model_providers.probe_qwen]
+# name = "probe_qwen"
+# base_url = "http://127.0.0.1:8135/v1"
+# wire_api = "chat"             # vLLM and Ollama only speak Chat Completions.
+#                               # Codex's own docs show an Ollama example using
+#                               # "responses"; that is wrong and 404s.
+# env_key = "CODEX_PROBE_DUMMY_KEY"   # local servers ignore it, but Codex
+#                                     # refuses to start without one set
