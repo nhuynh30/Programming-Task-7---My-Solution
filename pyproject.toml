@@ -25,3 +25,6 @@ include = ["codex_probe*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# "auto" means pytest runs `async def` tests without needing a decorator on
+# each one.
+asyncio_mode = "auto"
