@@ -1,7 +1,7 @@
 # CodexProbe
 
 A recording reverse-proxy that sits between the [Codex CLI](https://github.com/openai/codex)
-and its LLM backend.
+and its LLM backend
 
 It does two things with one mechanism:
 
